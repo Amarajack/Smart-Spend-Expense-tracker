@@ -1,36 +1,38 @@
 /* ===== CSS Custom Properties (Theme Variables) ===== */
 :root {
-  --bg-body: #F3F4F6;
-  --bg-card: #FFFFFF;
-  --text-primary: #1F2937;
-  --text-muted: #6B7280;
-  --border-color: #E5E7EB;
-  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.06);
-  --shadow-card-hover: 0 4px 12px rgba(0, 0, 0, 0.1), 0 2px 4px rgba(0, 0, 0, 0.06);
-  --input-bg: #F9FAFB;
-  --input-border: #D1D5DB;
-  --input-focus-ring: rgba(30, 144, 255, 0.25);
-  --toast-bg: #1F2937;
+  --bg-body: #F2F3AE;
+  --bg-card: #F4F8EE;
+  --text-primary: #2B343A;
+  --text-muted: #A5A99F;
+  --border-color: #DCE4D4;
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-card-hover: 0 4px 12px rgba(0, 0, 0, 0.08), 0 2px 4px rgba(0, 0, 0, 0.05);
+  --input-bg: #F4F8EE;
+  --input-border: #D0D8C8;
+  --input-focus-ring: rgba(177, 236, 73, 0.25);
+  --toast-bg: #0E1928;
   --toast-text: #FFFFFF;
-  --scrollbar-track: #E5E7EB;
-  --scrollbar-thumb: #9CA3AF;
+  --scrollbar-track: #DCE4D4;
+  --scrollbar-thumb: #A5A99F;
+  --text-welcome: hsl(0, 0%, 33%);
 }
 
 .dark {
-  --bg-body: #0B0F19;
-  --bg-card: #1E293B;
-  --text-primary: #F1F5F9;
-  --text-muted: #94A3B8;
-  --border-color: #334155;
+  --bg-body: #0E1928;
+  --text-welcome: #FFFFFF;
+  --bg-card: #1A2634;
+  --text-primary: #F4F8EE;
+  --text-muted: #8A8F85;
+  --border-color: #2B343A;
   --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.3), 0 1px 2px rgba(0, 0, 0, 0.2);
   --shadow-card-hover: 0 4px 16px rgba(0, 0, 0, 0.4), 0 2px 4px rgba(0, 0, 0, 0.3);
-  --input-bg: #1E293B;
-  --input-border: #475569;
-  --input-focus-ring: rgba(30, 144, 255, 0.3);
-  --toast-bg: #334155;
-  --toast-text: #F1F5F9;
-  --scrollbar-track: #1E293B;
-  --scrollbar-thumb: #475569;
+  --input-bg: #1A2634;
+  --input-border: #2B343A;
+  --input-focus-ring: rgba(177, 236, 73, 0.3);
+  --toast-bg: #2B343A;
+  --toast-text: #F4F8EE;
+  --scrollbar-track: #1A2634;
+  --scrollbar-thumb: #2B343A;
 }
 
 
@@ -50,8 +52,8 @@ body {
 }
 
 ::selection {
-  background-color: #1E90FF;
-  color: #FFFFFF;
+  background-color: #B1EC49;
+  color: #0E1928;
 }
 
 /* Scrollbar styling */
@@ -81,6 +83,16 @@ body {
 .card:hover {
   box-shadow: var(--shadow-card-hover);
 }
+
+.charts-section .card {
+  box-shadow: 1px 0 2px grey;
+}
+
+.charts-section .card:hover {
+  box-shadow: 1px 0 2px grey;
+}
+
+
 
 
 /* ===== Stat Card ===== */
@@ -120,7 +132,7 @@ body {
 }
 
 .input-field:focus {
-  border-color: #1E90FF;
+  border-color: #B1EC49;
   box-shadow: 0 0 0 3px var(--input-focus-ring);
 }
 
@@ -142,8 +154,8 @@ body {
   font-size: 1rem;
   font-weight: 600;
   font-family: inherit;
-  color: #FFFFFF;
-  background: #1E90FF;
+  color: #0E1928;
+  background: #B1EC49;
   border: none;
   border-radius: 12px;
   cursor: pointer;
@@ -151,8 +163,8 @@ body {
 }
 
 .btn-primary:hover {
-  background: #1A7FE8;
-  box-shadow: 0 4px 14px rgba(30, 144, 255, 0.35);
+  background: #9ED83E;
+  box-shadow: 0 4px 14px rgba(177, 236, 73, 0.35);
 }
 
 .btn-primary:active {
@@ -208,7 +220,7 @@ body {
 }
 
 .expense-item:hover {
-  background: rgba(30, 144, 255, 0.03);
+  background: rgba(177, 236, 73, 0.05);
   margin: 0 -0.75rem;
   padding-left: 0.75rem;
   padding-right: 0.75rem;
@@ -297,5 +309,149 @@ body {
 @media (min-width: 640px) {
   .stat-card:hover {
     transform: translateY(-4px);
+  }
+}
+
+
+/* ===== Floating Action Button ===== */
+.fab {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #B1EC49;
+  color: #0E1928;
+  border: none;
+  box-shadow: 0 4px 20px rgba(177, 236, 73, 0.4);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  z-index: 50;
+}
+
+.fab:hover {
+  transform: scale(1.08);
+  box-shadow: 0 6px 28px rgba(177, 236, 73, 0.55);
+  background: #9ED83E;
+}
+
+.fab:active {
+  transform: scale(0.95);
+}
+
+
+/* ===== Modal Overlay ===== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(0, 0, 0, 0.5);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  animation: fadeIn 0.2s ease;
+}
+
+.modal-overlay.hidden {
+  display: none;
+}
+
+.modal-content {
+  background: var(--bg-card);
+  border-radius: 16px;
+  padding: 1.5rem;
+  width: 100%;
+  max-width: 480px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.2);
+  animation: modalSlideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+
+/* ===== Edit Button (overrides icon-btn) ===== */
+.edit-btn {
+  color: #0E1928;
+}
+
+.edit-btn:hover {
+  background: rgba(177, 236, 73, 0.2);
+  color: #0E1928;
+}
+
+
+/* ===== Category Breakdown Bars ===== */
+.category-bar-track {
+  width: 100%;
+  height: 8px;
+  background: var(--border-color);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.category-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+
+/* ===== Chart Container ===== */
+.chart-container {
+  position: relative;
+  width: 100%;
+  height: 220px;
+}
+
+
+/* ===== Select & Date Input Tweaks ===== */
+.input-field[type="date"] {
+  appearance: auto;
+  -webkit-appearance: auto;
+  min-height: 48px;
+}
+
+.input-field select {
+  appearance: auto;
+  -webkit-appearance: auto;
+  cursor: pointer;
+  min-height: 48px;
+}
+
+
+/* ===== Animations ===== */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modalSlideUp {
+  from { opacity: 0; transform: translateY(20px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+
+/* ===== Responsive ===== */
+@media (max-width: 639px) {
+  .fab {
+    bottom: 16px;
+    right: 16px;
+    width: 50px;
+    height: 50px;
+  }
+
+  .chart-container {
+    height: 180px;
+  }
+
+  .modal-content {
+    padding: 1.25rem;
   }
 }

@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#151B54" />
-  <title>Smart Spend — Expense Tracker</title>
+  <meta name="theme-color" content="#0E1928" />
+  <title>Smart Spend — Expense Tracker Dashboard</title>
 
   <!-- Inter Typeface -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -21,8 +21,8 @@
       theme: {
         extend: {
           colors: {
-            primary: '#151B54',
-            accent: '#1E90FF',
+            primary: '#0E1928',
+            accent: '#B1EC49',
           },
           fontFamily: {
             sans: ['Inter', 'system-ui', 'sans-serif'],
@@ -41,19 +41,17 @@
 <body class="bg-[var(--bg-body)] text-[var(--text-primary)] font-sans transition-[background-color,color] duration-[0.25s] ease-out antialiased min-h-screen">
 
   <!-- ===== STICKY HEADER ===== -->
-  <header class="sticky top-0 z-50 w-full bg-primary shadow-lg">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-      <!-- Left: Logo + Brand -->
+  <header class="sticky top-0 z-40 w-full bg-primary dark:shadow-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
       <div class="flex items-center gap-3">
-        <div class="w-10 h-10 bg-accent rounded-xl flex items-center justify-center shrink-0">
-          <span class="text-white font-extrabold text-lg tracking-tight">SS</span>
+        <div class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center shrink-0">
+          <span class="text-[#B1EC49] font-extrabold text-lg tracking-tight">SS</span>
         </div>
         <div class="flex items-baseline gap-2">
           <span class="text-white font-bold text-xl tracking-tight">Smart Spend</span>
           <span class="text-[10px] font-semibold uppercase tracking-widest text-white/70 bg-white/10 px-2 py-0.5 rounded-full">Nigeria</span>
         </div>
       </div>
-      <!-- Right: Actions -->
       <div class="flex items-center gap-4">
         <button id="themeToggle" class="w-9 h-9 flex items-center justify-center rounded-xl bg-white/10 text-white hover:bg-white/20 transition-colors duration-200" aria-label="Toggle theme">
           <i data-lucide="moon" class="w-[18px] h-[18px] block dark:hidden"></i>
@@ -69,98 +67,116 @@
     </div>
   </header>
 
-  <!-- ===== MAIN CONTENT ===== -->
-  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-8">
+  <!-- ===== MAIN DASHBOARD ===== -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-8">
 
-    <!-- Dashboard Title -->
+    <!-- Dashboard Header -->
     <section class="space-y-1">
-      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-[var(--text-primary)]">Expense Tracker</h1>
-      <p class="text-[var(--text-muted)] text-sm">
-        Welcome back, <span class="text-accent font-semibold">Amarachi</span> - &ldquo;Expense Tracking made effortless.&rdquo;
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-[var(--text-primary)]">Expense Tracker Dashboard</h1>
+      <p class="text-sm" style="color: var(--text-welcome)">
+        Welcome back, <span class="font-semibold" style="color: #55a630">Amarachi</span> &mdash; here&rsquo;s your financial overview.
       </p>
     </section>
 
-    <!-- Dynamic Statistics Row -->
-    <section class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-      <!-- Total Expenses -->
-      <div class="stat-card">
+    <!-- Stats Row -->
+    <section class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+      <div class="stat-card" style="background:#8EA604;border:1px solid #FFFFFF">
         <div class="flex items-center gap-3">
-          <div class="w-11 h-11 rounded-xl bg-emerald-100 dark:bg-emerald-900/40 flex items-center justify-center shrink-0">
-            <span class="text-emerald-600 dark:text-emerald-400 font-bold text-lg">₦</span>
+          <div class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0" style="background:rgba(255,255,255,0.2)">
+            <span class="text-white font-bold text-lg">₦</span>
           </div>
           <div class="min-w-0">
-            <p class="text-[11px] font-semibold uppercase tracking-widest text-[var(--text-muted)]">Total Expenses</p>
-            <p id="statTotal" class="text-xl font-bold text-[var(--text-primary)] truncate">₦0</p>
+            <p class="text-[11px] font-semibold uppercase tracking-widest text-white/80">Total Expenses</p>
+            <p id="statTotal" class="text-xl font-bold text-white truncate">₦0</p>
           </div>
         </div>
       </div>
-      <!-- Items Recorded -->
-      <div class="stat-card">
+      <div class="stat-card" style="background:#3F0D12;border:1px solid #FFFFFF">
         <div class="flex items-center gap-3">
-          <div class="w-11 h-11 rounded-xl bg-blue-100 dark:bg-blue-900/40 flex items-center justify-center shrink-0">
-            <i data-lucide="clipboard-list" class="w-5 h-5 text-blue-600 dark:text-blue-400"></i>
+          <div class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0" style="background:rgba(255,255,255,0.15)">
+            <i data-lucide="wallet" class="w-5 h-5 text-white"></i>
           </div>
           <div class="min-w-0">
-            <p class="text-[11px] font-semibold uppercase tracking-widest text-[var(--text-muted)]">Items Recorded</p>
-            <p id="statCount" class="text-xl font-bold text-[var(--text-primary)] truncate">0 items</p>
+            <p class="text-[11px] font-semibold uppercase tracking-widest text-white/80">Remaining</p>
+            <p id="statBalance" class="text-xl font-bold text-white truncate">&mdash;</p>
+            <p id="statBudget" class="text-xs text-white/70 mt-0.5"></p>
           </div>
         </div>
       </div>
-      <!-- Highest Expense -->
-      <div class="stat-card">
+      <div class="stat-card" style="background:#D76A03;border:1px solid #FFFFFF">
         <div class="flex items-center gap-3">
-          <div class="w-11 h-11 rounded-xl bg-amber-100 dark:bg-amber-900/40 flex items-center justify-center shrink-0">
-            <i data-lucide="trending-up" class="w-5 h-5 text-amber-600 dark:text-amber-400"></i>
+          <div class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0" style="background:rgba(255,255,255,0.2)">
+            <i data-lucide="clipboard-list" class="w-5 h-5 text-white"></i>
           </div>
           <div class="min-w-0">
-            <p class="text-[11px] font-semibold uppercase tracking-widest text-[var(--text-muted)]">Highest Expense</p>
-            <p id="statHighest" class="text-xl font-bold text-[var(--text-primary)] truncate">₦0</p>
+            <p class="text-[11px] font-semibold uppercase tracking-widest text-white/80">Items Recorded</p>
+            <p id="statCount" class="text-xl font-bold text-white truncate">0 items</p>
+          </div>
+        </div>
+      </div>
+      <div class="stat-card" style="background:#BF3100;border:1px solid #FFFFFF">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0" style="background:rgba(255,255,255,0.2)">
+            <i data-lucide="trending-up" class="w-5 h-5 text-white"></i>
+          </div>
+          <div class="min-w-0">
+            <p class="text-[11px] font-semibold uppercase tracking-widest text-white/80">Highest Expense</p>
+            <p id="statHighest" class="text-xl font-bold text-white truncate">₦0</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Add Expense Form -->
-    <section class="card">
-      <div class="flex items-center gap-2 pb-4 border-b border-[var(--border-color)] mb-5">
-        <i data-lucide="circle-plus" class="w-5 h-5 text-accent"></i>
-        <h2 class="text-lg font-bold text-[var(--text-primary)]">Add an Expense</h2>
+    <!-- Charts Row -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-6 charts-section">
+      <div class="card">
+        <div class="flex items-center gap-2 pb-4 border-b border-[var(--border-color)] mb-5">
+          <i data-lucide="bar-chart-3" class="w-5 h-5 text-accent"></i>
+          <h2 class="text-lg font-bold text-[var(--text-primary)]">Daily Spending</h2>
+        </div>
+        <div class="chart-container">
+          <canvas id="dailyChart"></canvas>
+        </div>
       </div>
-      <form id="expenseForm" class="space-y-4">
-        <div class="space-y-1.5">
-          <label for="expenseName" class="text-sm font-medium text-[var(--text-primary)]">Expense Name</label>
-          <input
-            id="expenseName"
-            type="text"
-            placeholder="e.g. Cost of Plantain, Groundnut oil, Skincare, Transportation"
-            autocomplete="off"
-            class="input-field"
-          />
+      <div class="card">
+        <div class="flex items-center gap-2 pb-4 border-b border-[var(--border-color)] mb-5">
+          <i data-lucide="bar-chart-4" class="w-5 h-5" style="color: #dc2f02"></i>
+          <h2 class="text-lg font-bold text-[var(--text-primary)]">Monthly Spending</h2>
         </div>
-        <div class="space-y-1.5">
-          <label for="expenseAmount" class="text-sm font-medium text-[var(--text-primary)]">Amount (₦)</label>
-          <input
-            id="expenseAmount"
-            type="text"
-            inputmode="decimal"
-            placeholder="0.00"
-            autocomplete="off"
-            class="input-field"
-          />
+        <div class="chart-container">
+          <canvas id="monthlyChart"></canvas>
         </div>
-        <button type="submit" class="btn-primary">
-          <i data-lucide="plus" class="w-[18px] h-[18px]"></i>
-          <span>Add Expense</span>
-        </button>
-      </form>
+      </div>
     </section>
 
-    <!-- Historical Expense List -->
+    <!-- Category Breakdown + Recent Transactions -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="card">
+        <div class="flex items-center gap-2 pb-4 border-b border-[var(--border-color)] mb-5">
+          <i data-lucide="pie-chart" class="w-5 h-5 text-accent"></i>
+          <h2 class="text-lg font-bold text-[var(--text-primary)]">Category Breakdown</h2>
+        </div>
+        <div id="categoryBreakdown">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+      <div class="card">
+        <div class="flex items-center gap-2 pb-4 border-b border-[var(--border-color)] mb-5">
+          <i data-lucide="clock" class="w-5 h-5 text-accent"></i>
+          <h2 class="text-lg font-bold text-[var(--text-primary)]">Recent Transactions</h2>
+        </div>
+        <div id="recentTransactions">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Expense History -->
     <section class="card">
       <div class="flex items-center justify-between pb-4 border-b border-[var(--border-color)] mb-5">
         <div class="flex items-center gap-2">
           <i data-lucide="list" class="w-5 h-5 text-accent"></i>
-          <h2 class="text-lg font-bold text-[var(--text-primary)]">Expenses</h2>
+          <h2 class="text-lg font-bold text-[var(--text-primary)]">Expense History</h2>
         </div>
         <span id="expenseBadge" class="flex items-center justify-center min-w-[28px] h-7 px-2 rounded-full bg-accent/10 text-accent text-xs font-bold">0</span>
       </div>
@@ -178,8 +194,62 @@
     </p>
   </footer>
 
+  <!-- ===== FLOATING ACTION BUTTON ===== -->
+  <button id="fabAdd" class="fab" aria-label="Add expense">
+    <i data-lucide="plus" class="w-6 h-6"></i>
+  </button>
+
+  <!-- ===== ADD / EDIT MODAL ===== -->
+  <div id="modalOverlay" class="modal-overlay hidden">
+    <div class="modal-content">
+      <div class="flex items-center justify-between pb-4 border-b border-[var(--border-color)] mb-5">
+        <div class="flex items-center gap-2">
+          <i data-lucide="circle-plus" class="w-5 h-5 text-accent"></i>
+          <h2 id="modalTitle" class="text-lg font-bold text-[var(--text-primary)]">Add Expense</h2>
+        </div>
+        <button id="modalClose" class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-[var(--border-color)] text-[var(--text-muted)] transition-colors" aria-label="Close">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="expenseForm" class="space-y-4">
+        <div class="space-y-1.5">
+          <label for="expenseName" class="text-sm font-medium text-[var(--text-primary)]">Expense Name</label>
+          <input id="expenseName" type="text" placeholder="e.g. Groceries, Fuel, Utilities" autocomplete="off" class="input-field" />
+        </div>
+        <div class="space-y-1.5">
+          <label for="expenseAmount" class="text-sm font-medium text-[var(--text-primary)]">Amount (&#8358;)</label>
+          <input id="expenseAmount" type="text" inputmode="decimal" placeholder="0.00" autocomplete="off" class="input-field" />
+        </div>
+        <div class="space-y-1.5">
+          <label for="expenseCategory" class="text-sm font-medium text-[var(--text-primary)]">Category</label>
+          <select id="expenseCategory" class="input-field">
+            <option value="food">Food &amp; Dining</option>
+            <option value="transport">Transportation</option>
+            <option value="utilities">Utilities</option>
+            <option value="entertainment">Entertainment</option>
+            <option value="shopping">Shopping</option>
+            <option value="health">Health</option>
+            <option value="education">Education</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div class="space-y-1.5">
+          <label for="expenseDate" class="text-sm font-medium text-[var(--text-primary)]">Date</label>
+          <input id="expenseDate" type="date" class="input-field" />
+        </div>
+        <button type="submit" id="modalSubmit" class="btn-primary">
+          <i id="modalSubmitIcon" data-lucide="plus" class="w-[18px] h-[18px]"></i>
+          <span id="modalSubmitText">Add Expense</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
   <!-- Toast Container -->
   <div id="toastContainer" class="fixed bottom-6 right-6 z-[100] flex flex-col gap-3 pointer-events-none"></div>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
